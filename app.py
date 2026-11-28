@@ -1,3 +1,6 @@
+import os
+import urllib.request
+
 import numpy as np
 import streamlit as st
 import tensorflow as tf
@@ -8,9 +11,15 @@ st.title("🔢 قارئ الأرقام العربية المكتوبة بالي�
 
 AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩']
 
+MODEL_PATH = 'cnn_digits.keras'
+MODEL_URL = 'https://github.com/marcosafwat123456-commits/digits-webapp/releases/download/v1.0/cnn_digits.keras'
+
 @st.cache_resource
 def load():
-    return tf.keras.models.load_model('cnn_digits.keras')
+    if not os.path.exists(MODEL_PATH):
+        with st.spinner('Downloading model...'):
+            urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
+    return tf.keras.models.load_model(MODEL_PATH)
 
 model = load()
 
